@@ -281,7 +281,9 @@ jobs:
             wget -O apkeep "$APKEEP_URL"
             chmod +x apkeep
 
-            if [ -n "$DOWNLOAD_SOURCE" ]; then
+            if [ "$DOWNLOAD_SOURCE" = "apk-pure" ]; then
+              ./apkeep -a "$APP_ID" -d "$DOWNLOAD_SOURCE" -o 'acknowledge_dangers=true' ./apk_download
+            elif [ -n "$DOWNLOAD_SOURCE" ]; then
               ./apkeep -a "$APP_ID" -d "$DOWNLOAD_SOURCE" ./apk_download
             else
               ./apkeep -a "$APP_ID" ./apk_download
