@@ -282,7 +282,7 @@ jobs:
             chmod +x apkeep
 
             if [ "$DOWNLOAD_SOURCE" = "apk-pure" ]; then
-              ./apkeep -a "$APP_ID" -d "$DOWNLOAD_SOURCE" -o 'acknowledge_dangers=true' ./apk_download
+              ./apkeep -a "$APP_ID" -d "$DOWNLOAD_SOURCE" -o 'acknowledge_dangers=true,arch=arm64-v8a' ./apk_download
             elif [ -n "$DOWNLOAD_SOURCE" ]; then
               ./apkeep -a "$APP_ID" -d "$DOWNLOAD_SOURCE" ./apk_download
             else
